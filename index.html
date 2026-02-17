@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- displays site properly based on user's device -->
+
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="32x32"
+      href="./assets/images/favicon-32x32.png"
+    />
+    <link rel="stylesheet" href="output.css" />
+    <title>Frontend Mentor | Mortgage repayment calculator</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap"
+      rel="stylesheet"
+    />
+    <!-- Feel free to remove these styles or customise in your own stylesheet 👍 -->
+    <style>
+      .attribution {
+        font-size: 11px;
+        text-align: center;
+      }
+      .attribution a {
+        color: hsl(228, 45%, 44%);
+      }
+    </style>
+  </head>
+  <body class="bg-Slate-100 font-[Plus_Jakarta_Sans]">
+    <form
+      id="mortgageCal"
+      novalidate
+      class="max-w-5xl mx-auto grid place-content-center min-h-screen"
+    >
+      <section
+        class="grid lg:grid-cols-2 bg-white lg:rounded-3xl overflow-hidden"
+      >
+        <main class="p-8 space-y-5">
+          <div class="lg:flex justify-between mb-8">
+            <h1 class="text-Slate-900 text-2xl font-bold">
+              Mortgage Calculator
+            </h1>
+            <button
+              type="reset"
+              class="mt-2 lg:mt-0 underline text-Slate-300 font-medium cursor-pointer"
+            >
+              Clear All
+            </button>
+          </div>
+          <!--  -->
+          <div>
+            <h1 class="text-Slate-300 font-bold mb-2">Mortgage Amount</h1>
+            <div
+              id="amountDiv"
+              class="relative flex items-center border rounded font-bold cursor-pointer overflow-hidden border-Slate-300 focus-within:border-Lime hover:not-focus-within:border-Slate-900"
+            >
+              <input
+                step="0.01"
+                id="amount"
+                inputmode="numeric"
+                type="number"
+                class="order-2 peer flex-1 py-2.5 px-3 outline-none cursor-pointer"
+                required
+              />
+
+              <span
+                id="amountSpan"
+                class="order-1 px-4 py-2.5 bg-Slate-100 font-bold text-Slate-300 peer-focus:bg-Lime peer-focus:text-Slate-900"
+              >
+                £
+              </span>
+            </div>
+            <p
+              id="amountError"
+              class="text-Red text-xs font-medium mt-2 hidden"
+            >
+              This field is required
+            </p>
+          </div>
+
+          <!--  -->
+          <div class="grid lg:grid-cols-2 gap-5">
+            <div>
+              <h1 class="text-Slate-300 mb-2 font-bold">Mortgage Term</h1>
+
+              <div
+                id="termDiv"
+                class="relative flex items-center border rounded font-bold cursor-pointer overflow-hidden border-Slate-300 hover:not-focus-within:border-Slate-900 focus-within:border-Lime"
+              >
+                <input
+                  step="0.01"
+                  id="term"
+                  type="number"
+                  inputmode="numeric"
+                  class="peer flex-1 min-w-0 py-2.5 px-3 outline-none cursor-pointer"
+                  required
+                />
+                <span
+                  id="termSpan"
+                  class="bg-Slate-100 text-Slate-300 peer-focus:bg-Lime peer-focus:text-Slate-900 font-bold px-4 py-2.5"
+                >
+                  years
+                </span>
+              </div>
+              <p
+                id="termError"
+                class="text-Red text-xs font-medium mt-2 hidden"
+              >
+                This field is required
+              </p>
+            </div>
+            <!--  -->
+            <div>
+              <h1 class="text-Slate-300 font-bold mb-2">Interest Rate</h1>
+              <div
+                id="rateDiv"
+                class="relative flex items-center border rounded font-bold cursor-pointer overflow-hidden border-Slate-300 hover:not-focus-within:border-Slate-900 focus-within:border-Lime"
+              >
+                <input
+                  step="0.01"
+                  id="rate"
+                  type="number"
+                  inputmode="numeric"
+                  class="peer flex-1 min-w-0 py-2.5 px-3 outline-none cursor-pointer"
+                  required
+                />
+                <span
+                  id="rateSpan"
+                  class="bg-Slate-100 text-Slate-300 peer-focus:bg-Lime peer-focus:text-Slate-900 font-bold px-4 py-2.5"
+                >
+                  %
+                </span>
+              </div>
+              <p
+                id="rateError"
+                class="text-Red text-xs font-medium mt-2 hidden"
+              >
+                This field is required
+              </p>
+            </div>
+          </div>
+          <!--  -->
+          <div class="space-y-3">
+            <h1 class="text-Slate-300 font-bold mb-2">Mortgage Type</h1>
+            <label
+              class="flex items-center gap-3 border border-Slate-300 px-4 py-2.5 rounded cursor-pointer has-checked:bg-Lime/50 hover:border-Lime"
+            >
+              <input
+                name="mortgage"
+                type="radio"
+                class="size-4 accent-Lime"
+                value="repayment"
+                required
+              />
+              <span class="text-Slate-900 font-bold">Repayment</span>
+            </label>
+            <label
+              class="flex items-center gap-3 border border-Slate-300 px-4 py-2.5 rounded cursor-pointer has-checked:bg-Lime/50 hover:border-Lime"
+            >
+              <input
+                required
+                name="mortgage"
+                type="radio"
+                value="interest-only"
+                class="size-4 accent-Lime"
+              />
+              <p class="text-Slate-900 font-bold">Interest Only</p>
+            </label>
+            <p id="queryError" class="text-Red text-xs font-medium mt-2 hidden">
+              This field is required
+            </p>
+          </div>
+
+          <!--  -->
+          <button
+            type="submit"
+            class="flex justify-center gap-3 bg-Lime rounded-full px-6 py-2.5 w-full lg:w-fit cursor-pointer"
+          >
+            <img src="assets/images/icon-calculator.svg" alt="" />
+            <p class="text-Slate-900 font-medium">Calculate Repayments</p>
+          </button>
+        </main>
+        <!--  -->
+        <main class="bg-Slate-900 text-white p-8 lg:rounded-bl-[70px]">
+          <!-- Empty results start -->
+          <div id="normalState" class="flex items-center h-full">
+            <div class="text-center">
+              <div class="flex justify-center">
+                <img src="assets/images/illustration-empty.svg" alt="" />
+              </div>
+              <h1 class="font-bold text-xl">Results shown here</h1>
+
+              <p class="text-Slate-500">
+                Complete the form and click “calculate repayments” to see what
+                your monthly repayments would be.
+              </p>
+            </div>
+          </div>
+          <!-- Empty results end -->
+          <!-- Completed results start -->
+          <div id="completedState" class="hidden">
+            <div>
+              <h1 class="text-2xl text-white mb-4 font-medium">Your results</h1>
+              <p class="text-Slate-500 font-medium mb-7">
+                Your results are shown below based on the information you
+                provided. To adjust the results, edit the form and click
+                “calculate repayments” again.
+              </p>
+            </div>
+
+            <div
+              class="bg-black border-t-3 border-t-Lime p-7 space-y-7 rounded-md"
+            >
+              <div>
+                <p class="text-Slate-500 mb-3 font-medium">
+                  Your monthly repayments
+                </p>
+                <p class="text-Lime text-5xl font-bold">
+                  £<span id="monthly"> 0,000.00</span>
+                </p>
+              </div>
+              <hr class="text-Slate-500/50" />
+              <div>
+                <p class="text-Slate-500 font-medium mb-2">
+                  Total you'll repay over the term
+                </p>
+                <p class="text-white text-xl font-bold">
+                  £<span id="totally">0.00</span>
+                </p>
+              </div>
+            </div>
+          </div>
+          <!-- Completed results end -->
+        </main>
+      </section>
+    </form>
+    <div class="attribution">
+      Challenge by
+      <a href="https://www.frontendmentor.io?ref=challenge">Frontend Mentor</a>.
+      Coded by <a href="#">Your Name Here</a>.
+    </div>
+    <script src="app.js"></script>
+  </body>
+</html>
